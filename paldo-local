@@ -1,0 +1,297 @@
+[33mcommit 189aa7ce01ab6e079a146a31d56f53d4faa22d13[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mrama-alterna[m[33m, [m[1;31morigin/rama-alterna[m[33m)[m
+Author: RmRCunza <lacunzaramirez05@gmail.com>
+Date:   Sun May 24 21:54:32 2026 -0500
+
+    Actualizacion de base de datos y ahora funciona viajes
+
+ .gitignore                                         |  15 [32m+[m
+ .idea/.gitignore                                   |   3 [32m+[m
+ .idea/.name                                        |   1 [32m+[m
+ .idea/AndroidProjectSystem.xml                     |   6 [32m+[m
+ .idea/appInsightsSettings.xml                      |  26 [32m++[m
+ .idea/compiler.xml                                 |   6 [32m+[m
+ .idea/deploymentTargetSelector.xml                 |  18 [32m+[m
+ .idea/gradle.xml                                   |  18 [32m+[m
+ .idea/misc.xml                                     |   7 [32m+[m
+ .idea/runConfigurations.xml                        |  17 [32m+[m
+ .idea/vcs.xml                                      |   6 [32m+[m
+ TaxiSign/.gitignore                                |  15 [32m+[m
+ TaxiSign/.idea/.gitignore                          |   3 [32m+[m
+ TaxiSign/.idea/AndroidProjectSystem.xml            |   6 [32m+[m
+ TaxiSign/.idea/compiler.xml                        |   6 [32m+[m
+ TaxiSign/.idea/deploymentTargetSelector.xml        |  11 [32m+[m
+ TaxiSign/.idea/gradle.xml                          |  18 [32m+[m
+ TaxiSign/.idea/misc.xml                            |   9 [32m+[m
+ TaxiSign/.idea/runConfigurations.xml               |  17 [32m+[m
+ TaxiSign/app/.gitignore                            |   1 [32m+[m
+ TaxiSign/app/build.gradle.kts                      |  49 [32m+++[m
+ TaxiSign/app/proguard-rules.pro                    |  21 [32m+[m
+ .../example/taxisign/ExampleInstrumentedTest.kt    |  24 [32m++[m
+ TaxiSign/app/src/main/AndroidManifest.xml          |  52 [32m+++[m
+ .../java/com/example/taxisign/BuscarConductor.kt   |   4 [32m+[m
+ .../java/com/example/taxisign/BuscarDestino.kt     |  19 [32m+[m
+ .../java/com/example/taxisign/ConductorAsignado.kt |   4 [32m+[m
+ .../java/com/example/taxisign/ConfirmarDestino.kt  |  18 [32m+[m
+ .../main/java/com/example/taxisign/CrearCuenta.kt  | 156 [32m++++++++[m
+ .../src/main/java/com/example/taxisign/Inicio.kt   |  26 [32m++[m
+ .../java/com/example/taxisign/LoginActivity.kt     | 229 [32m+++++++++++[m
+ .../main/java/com/example/taxisign/MainActivity.kt | 118 [32m++++++[m
+ .../com/example/taxisign/PanelConductorActivity.kt |  11 [32m+[m
+ .../com/example/taxisign/PanelPasajeroActivity.kt  | 141 [32m+++++++[m
+ .../example/taxisign/PerfilConductorActivity.kt    |  51 [32m+++[m
+ .../com/example/taxisign/PerfilPasajeroActivity.kt |  55 [32m+++[m
+ .../java/com/example/taxisign/SessionManager.kt    |  12 [32m+[m
+ TaxiSign/app/src/main/res/anim/radar_pulse.xml     |  20 [32m+[m
+ .../src/main/res/drawable/bg_barra_busqueda.xml    |   4 [32m+[m
+ .../src/main/res/drawable/bg_boton_circular.xml    |   3 [32m+[m
+ .../app/src/main/res/drawable/bg_button_yellow.xml |  10 [32m+[m
+ .../app/src/main/res/drawable/bg_chip_amarillo.xml |   3 [32m+[m
+ .../app/src/main/res/drawable/bg_chip_lugar.xml    |   5 [32m+[m
+ TaxiSign/app/src/main/res/drawable/bg_edittext.xml |   6 [32m+[m
+ .../app/src/main/res/drawable/bg_gradient_top.xml  |   7 [32m+[m
+ .../app/src/main/res/drawable/bg_icon_blue.xml     |   4 [32m+[m
+ .../app/src/main/res/drawable/bg_icon_green.xml    |   4 [32m+[m
+ .../app/src/main/res/drawable/bg_input_dark.xml    |  11 [32m+[m
+ .../app/src/main/res/drawable/bg_main_gradient.xml |  10 [32m+[m
+ .../src/main/res/drawable/bg_punto_amarillo.xml    |   7 [32m+[m
+ .../app/src/main/res/drawable/bg_radar_pulse.xml   |  18 [32m+[m
+ .../app/src/main/res/drawable/bg_register_card.xml |  18 [32m+[m
+ .../src/main/res/drawable/bg_screen_gradient.xml   |   9 [32m+[m
+ .../app/src/main/res/drawable/bg_taxi_neon.png     | Bin [31m0[m -> [32m1489836[m bytes
+ .../app/src/main/res/drawable/bg_ubicacion.xml     |   5 [32m+[m
+ TaxiSign/app/src/main/res/drawable/ic_email.xml    |   9 [32m+[m
+ .../app/src/main/res/drawable/ic_google_logo.xml   |  19 [32m+[m
+ .../main/res/drawable/ic_launcher_background.xml   | 170 [32m++++++++[m
+ .../main/res/drawable/ic_launcher_foreground.xml   |  30 [32m++[m
+ TaxiSign/app/src/main/res/drawable/ic_lock.xml     |  24 [32m++[m
+ .../app/src/main/res/drawable/ic_logo_taxi.xml     |   9 [32m+[m
+ TaxiSign/app/src/main/res/drawable/ic_person.xml   |  10 [32m+[m
+ TaxiSign/app/src/main/res/drawable/logo_taxi.png   | Bin [31m0[m -> [32m1869197[m bytes
+ TaxiSign/app/src/main/res/layout/activity_main.xml | 192 [32m+++++++++[m
+ .../app/src/main/res/layout/buscar_conductor.xml   | 122 [32m++++++[m
+ .../app/src/main/res/layout/buscar_destino.xml     | 125 [32m++++++[m
+ .../app/src/main/res/layout/conductor_asignado.xml |  51 [32m+++[m
+ .../app/src/main/res/layout/confirmar_destino.xml  |  55 [32m+++[m
+ TaxiSign/app/src/main/res/layout/crear_cuenta.xml  | 227 [32m+++++++++++[m
+ .../src/main/res/layout/duranteviaje_conductor.xml |  45 [32m+++[m
+ .../src/main/res/layout/duranteviaje_pasajero.xml  | 140 [32m+++++++[m
+ .../app/src/main/res/layout/login_activity.xml     | 233 [32m+++++++++++[m
+ .../app/src/main/res/layout/panel_conductor.xml    |  90 [32m+++++[m
+ .../app/src/main/res/layout/panel_pasajero.xml     | 348 [32m++++++++++++++++[m
+ .../app/src/main/res/layout/perfil_conductor.xml   | 118 [32m++++++[m
+ .../app/src/main/res/layout/perfil_pasajero.xml    | 128 [32m++++++[m
+ .../src/main/res/mipmap-anydpi-v26/ic_launcher.xml |   6 [32m+[m
+ .../res/mipmap-anydpi-v26/ic_launcher_round.xml    |   6 [32m+[m
+ .../app/src/main/res/mipmap-hdpi/ic_launcher.webp  | Bin [31m0[m -> [32m1404[m bytes
+ .../main/res/mipmap-hdpi/ic_launcher_round.webp    | Bin [31m0[m -> [32m2898[m bytes
+ .../app/src/main/res/mipmap-mdpi/ic_launcher.webp  | Bin [31m0[m -> [32m982[m bytes
+ .../main/res/mipmap-mdpi/ic_launcher_round.webp    | Bin [31m0[m -> [32m1772[m bytes
+ .../app/src/main/res/mipmap-xhdpi/ic_launcher.webp | Bin [31m0[m -> [32m1900[m bytes
+ .../main/res/mipmap-xhdpi/ic_launcher_round.webp   | Bin [31m0[m -> [32m3918[m bytes
+ .../src/main/res/mipmap-xxhdpi/ic_launcher.webp    | Bin [31m0[m -> [32m2884[m bytes
+ .../main/res/mipmap-xxhdpi/ic_launcher_round.webp  | Bin [31m0[m -> [32m5914[m bytes
+ .../src/main/res/mipmap-xxxhdpi/ic_launcher.webp   | Bin [31m0[m -> [32m3844[m bytes
+ .../main/res/mipmap-xxxhdpi/ic_launcher_round.webp | Bin [31m0[m -> [32m7778[m bytes
+ TaxiSign/app/src/main/res/values-night/themes.xml  |   7 [32m+[m
+ TaxiSign/app/src/main/res/values/colors.xml        |  42 [32m++[m
+ TaxiSign/app/src/main/res/values/strings.xml       |  93 [32m+++++[m
+ TaxiSign/app/src/main/res/values/themes.xml        |   9 [32m+[m
+ TaxiSign/app/src/main/res/xml/backup_rules.xml     |  13 [32m+[m
+ .../app/src/main/res/xml/data_extraction_rules.xml |  19 [32m+[m
+ .../java/com/example/taxisign/ExampleUnitTest.kt   |  17 [32m+[m
+ TaxiSign/build.gradle.kts                          |   4 [32m+[m
+ TaxiSign/gradle.properties                         |  15 [32m+[m
+ TaxiSign/gradle/gradle-daemon-jvm.properties       |  12 [32m+[m
+ TaxiSign/gradle/libs.versions.toml                 |  26 [32m++[m
+ TaxiSign/gradle/wrapper/gradle-wrapper.jar         | Bin [31m0[m -> [32m45457[m bytes
+ TaxiSign/gradle/wrapper/gradle-wrapper.properties  |   9 [32m+[m
+ TaxiSign/gradlew                                   | 251 [32m++++++++++++[m
+ TaxiSign/gradlew.bat                               |  94 [32m+++++[m
+ TaxiSign/settings.gradle.kts                       |  26 [32m++[m
+ app/.gitignore                                     |   1 [32m+[m
+ app/build.gradle.kts                               | 108 [32m+++++[m
+ app/proguard-rules.pro                             |  21 [32m+[m
+ .../example/taxisign/ExampleInstrumentedTest.kt    |  24 [32m++[m
+ app/src/main/AndroidManifest.xml                   |  63 [32m+++[m
+ app/src/main/ic_launcher-playstore.png             | Bin [31m0[m -> [32m391803[m bytes
+ .../com/example/taxisign/ApiConfig/ApiConfig.kt    |  16 [32m+[m
+ .../java/com/example/taxisign/BuscarPasajero.kt    |  93 [32m+++++[m
+ .../java/com/example/taxisign/HistorialViaje.kt    |  19 [32m+[m
+ .../com/example/taxisign/HistorialViajesAdapter.kt | 104 [32m+++++[m
+ app/src/main/java/com/example/taxisign/Inicio.kt   |  29 [32m++[m
+ .../java/com/example/taxisign/Login/CrearCuenta.kt | 355 [32m+++++++++++++++++[m
+ .../com/example/taxisign/Login/LoginActivity.kt    | 348 [32m++++++++++++++++[m
+ .../main/java/com/example/taxisign/MainActivity.kt | 119 [32m++++++[m
+ .../java/com/example/taxisign/MensajesActivity.kt  | 114 [32m++++++[m
+ .../taxisign/Pasajero/AjustesPasajeroActivity.kt   |   4 [32m+[m
+ .../taxisign/Pasajero/BuscarConductorActivity.kt   |  87 [32m++++[m
+ .../taxisign/Pasajero/BuscarDestinoActivity.kt     | 338 [32m++++++++++++++++[m
+ .../Pasajero/CalificarConductorActivity.kt         | 152 [32m+++++++[m
+ .../taxisign/Pasajero/ConductorAsignadoActivity.kt |  92 [32m+++++[m
+ .../taxisign/Pasajero/ConfirmacionViajeActivity.kt |  20 [32m+[m
+ .../example/taxisign/Pasajero/DestinoFrecuente.kt  |   8 [32m+[m
+ .../Pasajero/DestinosFrecuentesActivity.kt         |  51 [32m+++[m
+ .../taxisign/Pasajero/DestinosFrecuentesAdapter.kt |  54 [32m+++[m
+ .../taxisign/Pasajero/DetalleHistorialActivity.kt  | 121 [32m++++++[m
+ .../taxisign/Pasajero/DetalleViajeActivity.kt      |  69 [32m++++[m
+ .../Pasajero/DuranteViajePasajeroActivity.kt       | 212 [32m++++++++++[m
+ .../Pasajero/EditarPerfilPasajeroActivity.kt       |   4 [32m+[m
+ .../taxisign/Pasajero/EsperaConductorActivity.kt   |  39 [32m++[m
+ .../taxisign/Pasajero/EstadoViajeActivity.kt       |  38 [32m++[m
+ .../Pasajero/HistorialViajesPasajeroActivity.kt    |  66 [32m++++[m
+ .../taxisign/Pasajero/MapaPasajeroActivity.kt      | 105 [32m+++++[m
+ .../taxisign/Pasajero/PanelPasajeroActivity.kt     | 419 [32m++++++++++++++++++++[m
+ .../taxisign/Pasajero/PerfilPasajeroActivity.kt    | 381 [32m++++++++++++++++++[m
+ .../taxisign/Pasajero/RutaEnTiempoRealActivity.kt  |   4 [32m+[m
+ .../Pasajero/SeleccionUbicacionActivity.kt         |   4 [32m+[m
+ .../taxisign/Pasajero/ViajeFinalizadoActivity.kt   |  35 [32m++[m
+ .../java/com/example/taxisign/SessionManager.kt    |  14 [32m+[m
+ app/src/main/java/com/example/taxisign/Soporte.kt  |  28 [32m++[m
+ app/src/main/java/com/example/taxisign/Viaje.kt    |   9 [32m+[m
+ .../com/example/taxisign/conductor/AceptarRuta.kt  |   4 [32m+[m
+ .../taxisign/conductor/ActivityGanancias.kt        |  34 [32m++[m
+ .../example/taxisign/conductor/AjustesConductor.kt |  34 [32m++[m
+ .../taxisign/conductor/CalificarPasajero.kt        |  24 [32m++[m
+ .../taxisign/conductor/ComentariosConductor.kt     |  13 [32m+[m
+ .../taxisign/conductor/ConductorAsignado.kt        |  92 [32m+++++[m
+ .../taxisign/conductor/DocumentosConductor.kt      |  79 [32m++++[m
+ .../taxisign/conductor/DuranteViajeConductor.kt    |  72 [32m++++[m
+ .../taxisign/conductor/MapaConductorActivity.kt    |  77 [32m++++[m
+ .../taxisign/conductor/ModificarDatosConductor.kt  | 106 [32m+++++[m
+ .../taxisign/conductor/PanelConductorActivity.kt   | 145 [32m+++++++[m
+ .../taxisign/conductor/PerfilConductorActivity.kt  | 104 [32m+++++[m
+ .../example/taxisign/conductor/RutaConductor.kt    |   4 [32m+[m
+ .../conductor/SolicitudDetalleConductor.kt         |   4 [32m+[m
+ .../taxisign/conductor/ViajeFinalizadoConductor.kt |   4 [32m+[m
+ app/src/main/res/anim/radar_pulse.xml              |  20 [32m+[m
+ app/src/main/res/anim/rotate_radar.xml             |  10 [32m+[m
+ app/src/main/res/drawable/bg_amarillo_circular.xml |  12 [32m+[m
+ app/src/main/res/drawable/bg_barra_busqueda.xml    |   4 [32m+[m
+ app/src/main/res/drawable/bg_borde.xml             |  14 [32m+[m
+ app/src/main/res/drawable/bg_boton_circular.xml    |   3 [32m+[m
+ app/src/main/res/drawable/bg_button_yellow.xml     |  10 [32m+[m
+ app/src/main/res/drawable/bg_chip_amarillo.xml     |   3 [32m+[m
+ app/src/main/res/drawable/bg_chip_lugar.xml        |   5 [32m+[m
+ app/src/main/res/drawable/bg_circle_dark.xml       |  12 [32m+[m
+ app/src/main/res/drawable/bg_circle_green.xml      |  12 [32m+[m
+ app/src/main/res/drawable/bg_city_map.png          | Bin [31m0[m -> [32m1351598[m bytes
+ app/src/main/res/drawable/bg_city_map_1.png        | Bin [31m0[m -> [32m1590986[m bytes
+ app/src/main/res/drawable/bg_edittext.xml          |   6 [32m+[m
+ app/src/main/res/drawable/bg_gradient_top.xml      |   7 [32m+[m
+ app/src/main/res/drawable/bg_icon_blue.xml         |   4 [32m+[m
+ app/src/main/res/drawable/bg_icon_green.xml        |   4 [32m+[m
+ app/src/main/res/drawable/bg_input_dark.xml        |  11 [32m+[m
+ app/src/main/res/drawable/bg_main_gradient.xml     |  10 [32m+[m
+ app/src/main/res/drawable/bg_mapa.png              | Bin [31m0[m -> [32m1608943[m bytes
+ app/src/main/res/drawable/bg_punto_amarillo.xml    |   7 [32m+[m
+ app/src/main/res/drawable/bg_punto_rojo.xml        |   4 [32m+[m
+ app/src/main/res/drawable/bg_radar_pulse.xml       |  15 [32m+[m
+ app/src/main/res/drawable/bg_register_card.xml     |  18 [32m+[m
+ app/src/main/res/drawable/bg_screen_gradient.xml   |   9 [32m+[m
+ app/src/main/res/drawable/bg_taxi_neon.png         | Bin [31m0[m -> [32m1489836[m bytes
+ app/src/main/res/drawable/bg_ubicacion.xml         |   5 [32m+[m
+ app/src/main/res/drawable/ic_arrow_right.xml       |  20 [32m+[m
+ app/src/main/res/drawable/ic_camara.xml            |  20 [32m+[m
+ app/src/main/res/drawable/ic_chat.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_check_circle.xml      |  20 [32m+[m
+ app/src/main/res/drawable/ic_email.xml             |   9 [32m+[m
+ app/src/main/res/drawable/ic_flag.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_google_logo.xml       |  19 [32m+[m
+ app/src/main/res/drawable/ic_hand.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_home.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_id.xml                |  20 [32m+[m
+ .../main/res/drawable/ic_launcher_background.xml   | 170 [32m++++++++[m
+ .../main/res/drawable/ic_launcher_foreground.xml   |  30 [32m++[m
+ app/src/main/res/drawable/ic_location.xml          |  24 [32m++[m
+ app/src/main/res/drawable/ic_lock.xml              |  24 [32m++[m
+ app/src/main/res/drawable/ic_logo_taxi.xml         |   9 [32m+[m
+ app/src/main/res/drawable/ic_menu.xml              |  24 [32m++[m
+ app/src/main/res/drawable/ic_person.xml            |  10 [32m+[m
+ app/src/main/res/drawable/ic_phone.xml             |  20 [32m+[m
+ app/src/main/res/drawable/ic_routes.xml            |  20 [32m+[m
+ app/src/main/res/drawable/ic_school.xml            |  20 [32m+[m
+ app/src/main/res/drawable/ic_search.xml            |  20 [32m+[m
+ app/src/main/res/drawable/ic_star.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_taxi.xml              |  20 [32m+[m
+ app/src/main/res/drawable/ic_work.xml              |  20 [32m+[m
+ app/src/main/res/drawable/logo_taxi.png            | Bin [31m0[m -> [32m1869197[m bytes
+ app/src/main/res/drawable/radar_pulse.xml          |  15 [32m+[m
+ app/src/main/res/layout/_mapa_conductor.xml        |  43 [32m++[m
+ app/src/main/res/layout/activity_aceptar_ruta.xml  | 131 [32m++++++[m
+ .../main/res/layout/activity_ajustes_conductor.xml |  98 [32m+++++[m
+ .../main/res/layout/activity_ajustes_pasajero.xml  |   6 [32m+[m
+ .../main/res/layout/activity_buscar_pasajeros.xml  |  81 [32m++++[m
+ .../res/layout/activity_calificar_conductor.xml    | 180 [32m+++++++++[m
+ .../res/layout/activity_calificar_pasajero.xml     |  69 [32m++++[m
+ .../res/layout/activity_comentarios_conductor.xml  |  98 [32m+++++[m
+ .../res/layout/activity_confirmacion_viaje.xml     | 249 [32m++++++++++++[m
+ .../res/layout/activity_destinos_frecuentes.xml    |  55 [32m+++[m
+ .../main/res/layout/activity_detalle_historial.xml | 258 [32m++++++++++++[m
+ app/src/main/res/layout/activity_detalle_viaje.xml | 310 [32m+++++++++++++++[m
+ .../res/layout/activity_documentos_conductor.xml   | 155 [32m++++++++[m
+ .../res/layout/activity_durante_viaje_pasajero.xml | 243 [32m++++++++++++[m
+ .../res/layout/activity_editar_perfil_pasajero.xml | 184 [32m+++++++++[m
+ .../main/res/layout/activity_espera_conductor.xml  | 177 [32m+++++++++[m
+ app/src/main/res/layout/activity_estado_viaje.xml  | 244 [32m++++++++++++[m
+ app/src/main/res/layout/activity_ganancias.xml     |  82 [32m++++[m
+ .../main/res/layout/activity_historial_viajes.xml  |  51 [32m+++[m
+ .../layout/activity_historial_viajes_pasajero.xml  |  53 [32m+++[m
+ app/src/main/res/layout/activity_main.xml          | 192 [32m+++++++++[m
+ app/src/main/res/layout/activity_mapa_pasajero.xml |  44 [32m+++[m
+ app/src/main/res/layout/activity_mensajes.xml      | 298 [32m++++++++++++++[m
+ .../layout/activity_modificar_datos_conductor.xml  | 254 [32m++++++++++++[m
+ .../main/res/layout/activity_notificaciones.xml    |  82 [32m++++[m
+ .../main/res/layout/activity_ruta_conductor.xml    |  54 [32m+++[m
+ .../res/layout/activity_ruta_en_tiempo_real.xml    |   6 [32m+[m
+ .../res/layout/activity_seleccion_ubicacion.xml    |   6 [32m+[m
+ app/src/main/res/layout/activity_soporte.xml       |  76 [32m++++[m
+ .../main/res/layout/activity_viaje_finalizado.xml  | 166 [32m++++++++[m
+ .../layout/activity_viaje_finalizado_conductor.xml |  43 [32m++[m
+ app/src/main/res/layout/buscar_conductor.xml       | 209 [32m++++++++++[m
+ app/src/main/res/layout/buscar_destino.xml         | 209 [32m++++++++++[m
+ app/src/main/res/layout/conductor_asignado.xml     | 231 [32m+++++++++++[m
+ app/src/main/res/layout/crear_cuenta.xml           | 227 [32m+++++++++++[m
+ app/src/main/res/layout/duranteviaje_conductor.xml | 170 [32m++++++++[m
+ app/src/main/res/layout/item_destino_frecuente.xml |  63 [32m+++[m
+ app/src/main/res/layout/item_historial_viaje.xml   |  96 [32m+++++[m
+ app/src/main/res/layout/login_activity.xml         | 233 [32m+++++++++++[m
+ app/src/main/res/layout/panel_conductor.xml        | 194 [32m+++++++++[m
+ app/src/main/res/layout/panel_pasajero.xml         | 439 [32m+++++++++++++++++++++[m
+ app/src/main/res/layout/perfil_conductor.xml       | 248 [32m++++++++++++[m
+ app/src/main/res/layout/perfil_pasajero.xml        | 310 [32m+++++++++++++++[m
+ app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml |   6 [32m+[m
+ .../res/mipmap-anydpi-v26/ic_launcher_round.xml    |   6 [32m+[m
+ app/src/main/res/mipmap-hdpi/ic_launcher.webp      | Bin [31m0[m -> [32m5042[m bytes
+ .../res/mipmap-hdpi/ic_launcher_foreground.webp    | Bin [31m0[m -> [32m15298[m bytes
+ .../main/res/mipmap-hdpi/ic_launcher_round.webp    | Bin [31m0[m -> [32m7558[m bytes
+ app/src/main/res/mipmap-mdpi/ic_launcher.webp      | Bin [31m0[m -> [32m2610[m bytes
+ .../res/mipmap-mdpi/ic_launcher_foreground.webp    | Bin [31m0[m -> [32m7850[m bytes
+ .../main/res/mipmap-mdpi/ic_launcher_round.webp    | Bin [31m0[m -> [32m4132[m bytes
+ app/src/main/res/mipmap-xhdpi/ic_launcher.webp     | Bin [31m0[m -> [32m7928[m bytes
+ .../res/mipmap-xhdpi/ic_launcher_foreground.webp   | Bin [31m0[m -> [32m24492[m bytes
+ .../main/res/mipmap-xhdpi/ic_launcher_round.webp   | Bin [31m0[m -> [32m11942[m bytes
+ app/src/main/res/mipmap-xxhdpi/ic_launcher.webp    | Bin [31m0[m -> [32m15710[m bytes
+ .../res/mipmap-xxhdpi/ic_launcher_foreground.webp  | Bin [31m0[m -> [32m49452[m bytes
+ .../main/res/mipmap-xxhdpi/ic_launcher_round.webp  | Bin [31m0[m -> [32m22610[m bytes
+ app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp   | Bin [31m0[m -> [32m25342[m bytes
+ .../res/mipmap-xxxhdpi/ic_launcher_foreground.webp | Bin [31m0[m -> [32m83916[m bytes
+ .../main/res/mipmap-xxxhdpi/ic_launcher_round.webp | Bin [31m0[m -> [32m35744[m bytes
+ app/src/main/res/raw/map_style_dark.json           | 122 [32m++++++[m
+ app/src/main/res/values-night/themes.xml           |   7 [32m+[m
+ app/src/main/res/values/colors.xml                 |  42 [32m++[m
+ app/src/main/res/values/ic_launcher_background.xml |   4 [32m+[m
+ app/src/main/res/values/strings.xml                |  93 [32m+++++[m
+ app/src/main/res/values/themes.xml                 |   9 [32m+[m
+ app/src/main/res/xml/backup_rules.xml              |  13 [32m+[m
+ app/src/main/res/xml/data_extraction_rules.xml     |  19 [32m+[m
+ .../java/com/example/taxisign/ExampleUnitTest.kt   |  17 [32m+[m
+ build.gradle.kts                                   |   4 [32m+[m
+ gradle.properties                                  |  15 [32m+[m
+ gradle/gradle-daemon-jvm.properties                |  12 [32m+[m
+ gradle/libs.versions.toml                          |  30 [32m++[m
+ gradle/wrapper/gradle-wrapper.jar                  | Bin [31m0[m -> [32m45457[m bytes
+ gradle/wrapper/gradle-wrapper.properties           |   9 [32m+[m
+ gradlew                                            | 251 [32m++++++++++++[m
+ gradlew.bat                                        |  94 [32m+++++[m
+ settings.gradle.kts                                |  26 [32m++[m
+ 290 files changed, 16936 insertions(+)
